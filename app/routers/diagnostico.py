@@ -118,8 +118,7 @@ def eliminar_caso(request: Request, caso_id: int, con: sqlite3.Connection = Depe
 @router.get("/diagnostico/casos{resto:path}", include_in_schema=False)
 @router.get("/diagnostico/sugerencias", include_in_schema=False)
 def direccion_anterior(request: Request, resto: str = ""):
-    """Las direcciones de antes del cambio de nombre llevan a «Acceso rápido» (favoritos, enlaces guardados).
-    «/diagnostico» a secas es hoy el módulo Diagnóstico (routers/diagnostico_clinico.py)."""
+    """Las direcciones de antes del cambio de nombre llevan a «Acceso rápido» (favoritos, enlaces guardados)."""
     consulta = f"?{request.url.query}" if request.url.query else ""
     destino = request.url.path.replace("/diagnostico", "/acceso-rapido", 1)
     return RedirectResponse(f"{destino}{consulta}", status_code=301)

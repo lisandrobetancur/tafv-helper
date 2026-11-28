@@ -25,9 +25,6 @@ CASOS_ACTIVOS = False
 # Acceso rápido: deshabilitado a pedido de la usuaria (2026-11-03) y habilitado de nuevo a su pedido (2026-11-05).
 # Con False sale del menú y sus direcciones dan 404; el código queda completo en ambos casos.
 ACCESO_RAPIDO_ACTIVO = True
-# Dirección oculta del módulo Diagnóstico: solo se ve escribiéndola; al recargar la página (F5) desaparece.
-# Parece la de una materia oculta, pero no hay ninguna materia 8001: su router va antes que el de materias.
-RUTA_DIAGNOSTICO = "/materias/8001"
 
 
 @dataclass

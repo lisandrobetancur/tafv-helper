@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from . import config, db
 from .errores import ErrorUsuario
 from .registro import configurar_registro
-from .routers import busqueda, componentes, contenido, diagnostico, diagnostico_clinico, extras, materias, paginas, pdfs as rutas_pdfs, recopilaciones, tablas
+from .routers import busqueda, componentes, contenido, diagnostico, extras, materias, paginas, pdfs as rutas_pdfs, recopilaciones, tablas
 from .services import bloqueo, imagenes, importacion, ocr, pdfs  # noqa: F401 (registran sus fuentes de OCR)
 from .web import aviso, es_htmx, templates
 
@@ -84,7 +84,6 @@ def crear_app(ocr_activo: bool = True) -> FastAPI:
 
     app.include_router(paginas.router)
     app.include_router(busqueda.router)
-    app.include_router(diagnostico_clinico.router)  # antes que materias: su dirección es /materias/8001
     app.include_router(materias.router)
     app.include_router(componentes.router)
     app.include_router(tablas.router)
